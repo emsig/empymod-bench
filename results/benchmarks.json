@@ -1,0 +1,419 @@
+{
+    "kernel.ClosedForm.time_fullspace": {
+        "code": "class ClosedForm:\n    def time_fullspace(self, c):\n        kernel.fullspace(*c['fullspace'])\n\n    def setup_cache(self):\n        off = offsets(100)\n        ang = np.linspace(0, 1, 100)\n        iw = 2j*np.pi*frequencies(20)\n        eta = 1/3 + iw*EPS0\n        zeta = iw*MU0\n        real = np.full((1, 1), 1/3)\n        times = np.logspace(-1, 1, 20)[:, None]\n        return {\n            'fullspace': (off, ang, 900., 950., eta, eta, zeta, zeta, 11,\n                          False, False),\n            'frequency': (off, ang, 100., 150., real, real, iw[:, None], 11,\n                          None),\n            'time': (off, ang, 100., 150., real, real, times, 11, 0),\n        }",
+        "min_run_count": 2,
+        "name": "kernel.ClosedForm.time_fullspace",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "kernel:87",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "kernel.ClosedForm.time_halfspace_frequency": {
+        "code": "class ClosedForm:\n    def time_halfspace_frequency(self, c):\n        kernel.halfspace(*c['frequency'])\n\n    def setup_cache(self):\n        off = offsets(100)\n        ang = np.linspace(0, 1, 100)\n        iw = 2j*np.pi*frequencies(20)\n        eta = 1/3 + iw*EPS0\n        zeta = iw*MU0\n        real = np.full((1, 1), 1/3)\n        times = np.logspace(-1, 1, 20)[:, None]\n        return {\n            'fullspace': (off, ang, 900., 950., eta, eta, zeta, zeta, 11,\n                          False, False),\n            'frequency': (off, ang, 100., 150., real, real, iw[:, None], 11,\n                          None),\n            'time': (off, ang, 100., 150., real, real, times, 11, 0),\n        }",
+        "min_run_count": 2,
+        "name": "kernel.ClosedForm.time_halfspace_frequency",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "kernel:87",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "kernel.ClosedForm.time_halfspace_time": {
+        "code": "class ClosedForm:\n    def time_halfspace_time(self, c):\n        kernel.halfspace(*c['time'])\n\n    def setup_cache(self):\n        off = offsets(100)\n        ang = np.linspace(0, 1, 100)\n        iw = 2j*np.pi*frequencies(20)\n        eta = 1/3 + iw*EPS0\n        zeta = iw*MU0\n        real = np.full((1, 1), 1/3)\n        times = np.logspace(-1, 1, 20)[:, None]\n        return {\n            'fullspace': (off, ang, 900., 950., eta, eta, zeta, zeta, 11,\n                          False, False),\n            'frequency': (off, ang, 100., 150., real, real, iw[:, None], 11,\n                          None),\n            'time': (off, ang, 100., 150., real, real, times, 11, 0),\n        }",
+        "min_run_count": 2,
+        "name": "kernel.ClosedForm.time_halfspace_time",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "kernel:87",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "kernel.ReflectionsFields.time_fields": {
+        "code": "class ReflectionsFields:\n    def time_fields(self, c, case):\n        kernel.fields(*c[case][1])\n\n    def setup_cache(self):\n        out = {}\n        for case in self.params:\n            i = wavenumber_input(5, 10, **LAYERS[case])\n            Gam = np.sqrt(i['lambd'][None, :, None, :]**2 +\n                          (i['zetaH']*i['etaH'])[:, None, :, None])\n            refl = (i['depth'], i['etaH'], Gam, i['lrec'], i['lsrc'])\n            Rp, Rm = kernel.reflections(*refl)\n            fields = (i['depth'], Rp, Rm, Gam, i['lrec'], i['lsrc'],\n                      i['zsrc'], i['ab'], True)\n            out[case] = refl, fields\n        return out",
+        "min_run_count": 2,
+        "name": "kernel.ReflectionsFields.time_fields",
+        "number": 0,
+        "param_names": [
+            "case"
+        ],
+        "params": [
+            [
+                "'same'",
+                "'apart'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "kernel:59",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "kernel.ReflectionsFields.time_reflections": {
+        "code": "class ReflectionsFields:\n    def time_reflections(self, c, case):\n        kernel.reflections(*c[case][0])\n\n    def setup_cache(self):\n        out = {}\n        for case in self.params:\n            i = wavenumber_input(5, 10, **LAYERS[case])\n            Gam = np.sqrt(i['lambd'][None, :, None, :]**2 +\n                          (i['zetaH']*i['etaH'])[:, None, :, None])\n            refl = (i['depth'], i['etaH'], Gam, i['lrec'], i['lsrc'])\n            Rp, Rm = kernel.reflections(*refl)\n            fields = (i['depth'], Rp, Rm, Gam, i['lrec'], i['lsrc'],\n                      i['zsrc'], i['ab'], True)\n            out[case] = refl, fields\n        return out",
+        "min_run_count": 2,
+        "name": "kernel.ReflectionsFields.time_reflections",
+        "number": 0,
+        "param_names": [
+            "case"
+        ],
+        "params": [
+            [
+                "'same'",
+                "'apart'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "kernel:59",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "kernel.Wavenumber.time_wavenumber": {
+        "code": "class Wavenumber:\n    def time_wavenumber(self, c, case):\n        kernel.wavenumber(*c[case])\n\n    def setup_cache(self):\n        return {k: tuple(wavenumber_input(**{'nfreq': 5, 'noff': 10, **v})\n                         .values()) for k, v in WAVENUMBER.items()}",
+        "min_run_count": 2,
+        "name": "kernel.Wavenumber.time_wavenumber",
+        "number": 0,
+        "param_names": [
+            "case"
+        ],
+        "params": [
+            [
+                "'same'",
+                "'above'",
+                "'below'",
+                "'apart'",
+                "'air'",
+                "'TM'",
+                "'TE'",
+                "'50-layers'",
+                "'1x1'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "kernel:45",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "memory.Memory.track_peak": {
+        "code": "class Memory:\n    def track_peak(self, case):\n        name, inputs = CASES[case]\n        func, inp = getattr(empymod, name), inputs()\n        return traced_peak(lambda: func(**inp))",
+        "name": "memory.Memory.track_peak",
+        "param_names": [
+            "case"
+        ],
+        "params": [
+            [
+                "'frequency-standard'",
+                "'frequency-lagged'",
+                "'time-standard'",
+                "'time-lagged'",
+                "'frequency-standard-loop'",
+                "'survey'",
+                "'analytical'"
+            ]
+        ],
+        "type": "track",
+        "unit": "bytes",
+        "version": "2.0"
+    },
+    "model.Analytical.time_analytical": {
+        "code": "class Analytical:\n    def time_analytical(self, c):\n        empymod.analytical(**c)\n\n    def setup_cache(self):\n        return halfspace()",
+        "min_run_count": 2,
+        "name": "model.Analytical.time_analytical",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "model:176",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "model.Bipole.time_bipole": {
+        "code": "class Bipole:\n    def time_bipole(self, c, case):\n        empymod.bipole(**c[case])\n\n    def setup_cache(self):\n        return {k: v() for k, v in BIPOLE.items()}",
+        "min_run_count": 2,
+        "name": "model.Bipole.time_bipole",
+        "number": 0,
+        "param_names": [
+            "case"
+        ],
+        "params": [
+            [
+                "'1x1'",
+                "'depths'",
+                "'finite'",
+                "'wire'",
+                "'tem-loop'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "model:158",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "model.Dipole.time_dipole": {
+        "code": "class Dipole:\n    def time_dipole(self, c, case):\n        empymod.dipole(**c[case])\n\n    def setup_cache(self):\n        return {k: v() for k, v in DIPOLE.items()}",
+        "min_run_count": 2,
+        "name": "model.Dipole.time_dipole",
+        "number": 0,
+        "param_names": [
+            "case"
+        ],
+        "params": [
+            [
+                "'1x1'",
+                "'magnetic-anisotropic'",
+                "'ip'",
+                "'survey'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "model:85",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "model.Inversion.time_dipole": {
+        "code": "class Inversion:\n    def time_dipole(self, c, case):\n        empymod.dipole(**c[case])\n\n    def setup_cache(self):\n        return {k: v() for k, v in INVERSION.items()}",
+        "min_run_count": 2,
+        "name": "model.Inversion.time_dipole",
+        "number": 0,
+        "param_names": [
+            "case"
+        ],
+        "params": [
+            [
+                "'frequency-standard'",
+                "'frequency-lagged'",
+                "'frequency-lagged-land'",
+                "'time-standard'",
+                "'time-lagged'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "model:111",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "transform.Dlf.time_dlf": {
+        "code": "class Dlf:\n    def time_dlf(self, c, method):\n        signals, args, kwargs = c[method]\n        for signal in signals:\n            transform.dlf(signal, *args, **kwargs)\n\n    def setup_cache(self):\n        out = {}\n        off = offsets(50)\n        filt = hankel_filter()\n        for method, (ppd, varying) in DLF.items():\n            lambd, int_pts = transform.get_dlf_points(filt, off, ppd)\n            inp = wavenumber_input(5, 50, lambd=lambd)\n            PJ = kernel.wavenumber(*inp.values())\n            if ppd == 0:\n                signals = [PJ]\n            else:\n                signals = [tuple(None if x is None else x[i:i+1] for x in PJ)\n                           for i in range(5)]\n            ang = np.linspace(0, 1, 50)*varying\n            fact = kernel.angle_factor(ang, 11, False, False)\n            out[method] = signals, (lambd, off, filt, ppd), {\n                'ang_fact': fact, 'ab': 11, 'int_pts': int_pts}\n        return out",
+        "min_run_count": 2,
+        "name": "transform.Dlf.time_dlf",
+        "number": 0,
+        "param_names": [
+            "method"
+        ],
+        "params": [
+            [
+                "'standard'",
+                "'lagged'",
+                "'lagged-varying'",
+                "'splined'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "transform:39",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "transform.Fourier.time_fourier": {
+        "code": "class Fourier:\n    def time_fourier(self, c, method):\n        func, args = c[method]\n        getattr(transform, func)(*args)\n\n    def setup_cache(self):\n        out = {}\n        for name, (ft, ftarg) in FOURIER.items():\n            time, freq, ft, ftarg = check_time(\n                    np.logspace(-1, 1, 21), ft, ftarg)\n            fEM = 1e-12*np.exp(-np.sqrt(2j*np.pi*freq))\n            out[name] = 'fourier_'+ft, (fEM, time, freq, ftarg)\n        return out",
+        "min_run_count": 2,
+        "name": "transform.Fourier.time_fourier",
+        "number": 0,
+        "param_names": [
+            "method"
+        ],
+        "params": [
+            [
+                "'dlf-standard'",
+                "'dlf-lagged'",
+                "'dlf-splined'",
+                "'qwe'",
+                "'fftlog'",
+                "'fft'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "transform:113",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "transform.HankelAdaptive.time_quad": {
+        "code": "class HankelAdaptive:\n    def time_quad(self, c):\n        transform.hankel_quad(**c['quad'])\n\n    def setup_cache(self):\n        out = {}\n        for ht, off, htarg in (\n                ('qwe', offsets(5), {\n                    'pts_per_dec': 0, 'rtol': 1e-8, 'atol': 1e-20,\n                    'nquad': 51, 'maxint': 100, 'diff_quad': 1e10}),\n                ('quad', np.array([500.]), {\n                    'a': 1e-6, 'b': 1, 'pts_per_dec': 100, 'rtol': 1e-8,\n                    'atol': 1e-20, 'limit': 500})):\n            inp = wavenumber_input(1, off.size)\n            del inp['lambd']\n            inp['off'] = off\n            inp['ang_fact'] = kernel.angle_factor(\n                    np.zeros(off.size), 11, False, False)\n            inp['htarg'] = utils.check_hankel(ht, htarg, 0)[1]\n            out[ht] = inp\n        return out",
+        "min_run_count": 2,
+        "name": "transform.HankelAdaptive.time_quad",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "transform:72",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "transform.HankelAdaptive.time_qwe": {
+        "code": "class HankelAdaptive:\n    def time_qwe(self, c):\n        transform.hankel_qwe(**c['qwe'])\n\n    def setup_cache(self):\n        out = {}\n        for ht, off, htarg in (\n                ('qwe', offsets(5), {\n                    'pts_per_dec': 0, 'rtol': 1e-8, 'atol': 1e-20,\n                    'nquad': 51, 'maxint': 100, 'diff_quad': 1e10}),\n                ('quad', np.array([500.]), {\n                    'a': 1e-6, 'b': 1, 'pts_per_dec': 100, 'rtol': 1e-8,\n                    'atol': 1e-20, 'limit': 500})):\n            inp = wavenumber_input(1, off.size)\n            del inp['lambd']\n            inp['off'] = off\n            inp['ang_fact'] = kernel.angle_factor(\n                    np.zeros(off.size), 11, False, False)\n            inp['htarg'] = utils.check_hankel(ht, htarg, 0)[1]\n            out[ht] = inp\n        return out",
+        "min_run_count": 2,
+        "name": "transform.HankelAdaptive.time_qwe",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "transform:72",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "utils.CheckWaveform.time_check_waveform": {
+        "code": "class CheckWaveform:\n    def time_check_waveform(self):\n        utils.check_waveform(TIMES, [-1e-3, 0, 1e-6], [1, 1, 0], 0)",
+        "min_run_count": 2,
+        "name": "utils.CheckWaveform.time_check_waveform",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "utils.Checks.time_check_frequency": {
+        "code": "class Checks:\n    def time_check_frequency(self, c):\n        one = c['one']\n        utils.check_frequency(c['freq'], c['res'], one, one, one, one, one, 0)\n\n    def setup_cache(self):\n        depth, res = layered()\n        return {'depth': depth, 'res': res, 'one': np.ones(res.size),\n                'freq': frequencies(20), 'time': np.logspace(-1, 1, 21)}",
+        "min_run_count": 2,
+        "name": "utils.Checks.time_check_frequency",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "utils:24",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "utils.Checks.time_check_hankel": {
+        "code": "class Checks:\n    def time_check_hankel(self, c):\n        utils.check_hankel('dlf', {}, 0)\n\n    def setup_cache(self):\n        depth, res = layered()\n        return {'depth': depth, 'res': res, 'one': np.ones(res.size),\n                'freq': frequencies(20), 'time': np.logspace(-1, 1, 21)}",
+        "min_run_count": 2,
+        "name": "utils.Checks.time_check_hankel",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "utils:24",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "utils.Checks.time_check_model": {
+        "code": "class Checks:\n    def time_check_model(self, c):\n        utils.check_model(c['depth'], c['res'], None, None, None, None, None,\n                          False, 0)\n\n    def setup_cache(self):\n        depth, res = layered()\n        return {'depth': depth, 'res': res, 'one': np.ones(res.size),\n                'freq': frequencies(20), 'time': np.logspace(-1, 1, 21)}",
+        "min_run_count": 2,
+        "name": "utils.Checks.time_check_model",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "utils:24",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "utils.Checks.time_check_time": {
+        "code": "class Checks:\n    def time_check_time(self, c):\n        check_time(c['time'], 'dlf', {})\n\n    def setup_cache(self):\n        depth, res = layered()\n        return {'depth': depth, 'res': res, 'one': np.ones(res.size),\n                'freq': frequencies(20), 'time': np.logspace(-1, 1, 21)}",
+        "min_run_count": 2,
+        "name": "utils.Checks.time_check_time",
+        "number": 0,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "utils:24",
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "utils.Import.timeraw_import": {
+        "code": "class Import:\n    def timeraw_import(self):\n        return \"import empymod\"",
+        "min_run_count": 2,
+        "name": "utils.Import.timeraw_import",
+        "number": 1,
+        "param_names": [],
+        "params": [],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "2.0",
+        "warmup_time": -1
+    },
+    "version": 2
+}
