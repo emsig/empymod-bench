@@ -9,8 +9,7 @@ The benchmarks themselves are hosted in the
 - `results/`: results of the current suite (from empymod v2.0.3).
 - `suite-v1/`: results of the first suite (from the first commit up to
   November 2021; tag `suite-v1` in empymod-asv). The rendered version is on
-  [emsig.xyz/empymod-bench](https://emsig.xyz/empymod-bench) (branch
-  `gh-pages` of this repo).
+  [emsig.xyz/empymod-asv/v1](https://emsig.xyz/empymod-asv/v1/).
 
 ## Summary of the results
 
